@@ -197,15 +197,15 @@ main() {
 
     # ---- Install Scripts ----
     print_info "Installing utility scripts..."
-    if [ -d "$SOURCE_DIR/scripts" ]; then
-        cp -r "$SOURCE_DIR/scripts/"* "$INSTALL_DIR/scripts/"
+    if [ -d "$SOURCE_DIR/geo/scripts" ]; then
+        cp -r "$SOURCE_DIR/geo/scripts/"* "$INSTALL_DIR/scripts/"
         print_success "Scripts installed → ${INSTALL_DIR}/scripts/"
     fi
 
     # ---- Install Schema Templates ----
     print_info "Installing schema templates..."
-    if [ -d "$SOURCE_DIR/schema" ]; then
-        cp -r "$SOURCE_DIR/schema/"* "$INSTALL_DIR/schema/"
+    if [ -d "$SOURCE_DIR/geo/schema" ]; then
+        cp -r "$SOURCE_DIR/geo/schema/"* "$INSTALL_DIR/schema/"
         print_success "Schema templates installed → ${INSTALL_DIR}/schema/"
     fi
 
@@ -255,16 +255,16 @@ main() {
     # ---- Install Python Dependencies into the venv ----
     print_info "Installing Python dependencies into venv..."
 
-    if [ ! -f "$SOURCE_DIR/requirements.txt" ]; then
+    if [ ! -f "$SOURCE_DIR/geo/requirements.txt" ]; then
         print_warning "requirements.txt missing — skipping dependency install."
     elif [ "$USE_UV" = true ]; then
-        uv pip install --python "$VENV_PY" -r "$SOURCE_DIR/requirements.txt" --quiet || {
+        uv pip install --python "$VENV_PY" -r "$SOURCE_DIR/geo/requirements.txt" --quiet || {
             print_error "Failed to install dependencies via uv."
             exit 1
         }
     else
         "$VENV_PY" -m pip install --upgrade pip --quiet
-        "$VENV_PY" -m pip install -r "$SOURCE_DIR/requirements.txt" --quiet || {
+        "$VENV_PY" -m pip install -r "$SOURCE_DIR/geo/requirements.txt" --quiet || {
             print_error "Failed to install dependencies."
             exit 1
         }
@@ -272,7 +272,7 @@ main() {
     print_success "Dependencies installed (isolated — nothing on system Python)"
 
     # Keep a copy of requirements.txt next to the venv for reference.
-    cp "$SOURCE_DIR/requirements.txt" "$INSTALL_DIR/" 2>/dev/null || true
+    cp "$SOURCE_DIR/geo/requirements.txt" "$INSTALL_DIR/" 2>/dev/null || true
 
     # ---- Rewrite script shebangs to the venv interpreter ----
     print_info "Pinning script shebangs to venv interpreter..."

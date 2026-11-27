@@ -202,8 +202,8 @@ main() {
     # ---- Install Scripts ----
     print_info "Installing utility scripts..."
 
-    if [ -d "$SOURCE_DIR/scripts" ]; then
-        cp -r "$SOURCE_DIR/scripts/"* "$INSTALL_DIR/scripts/"
+    if [ -d "$SOURCE_DIR/geo/scripts" ]; then
+        cp -r "$SOURCE_DIR/geo/scripts/"* "$INSTALL_DIR/scripts/"
         # chmod is a no-op on Windows but harmless
         chmod +x "$INSTALL_DIR/scripts/"*.py 2>/dev/null || true
         print_success "Scripts installed -> ${INSTALL_DIR}/scripts/"
@@ -212,8 +212,8 @@ main() {
     # ---- Install Schema Templates ----
     print_info "Installing schema templates..."
 
-    if [ -d "$SOURCE_DIR/schema" ]; then
-        cp -r "$SOURCE_DIR/schema/"* "$INSTALL_DIR/schema/"
+    if [ -d "$SOURCE_DIR/geo/schema" ]; then
+        cp -r "$SOURCE_DIR/geo/schema/"* "$INSTALL_DIR/schema/"
         print_success "Schema templates installed -> ${INSTALL_DIR}/schema/"
     fi
 
@@ -240,14 +240,14 @@ main() {
     # ---- Install Python Dependencies ----
     print_info "Installing Python dependencies..."
 
-    if [ -f "$SOURCE_DIR/requirements.txt" ]; then
+    if [ -f "$SOURCE_DIR/geo/requirements.txt" ]; then
         # Use --user to avoid needing admin rights; suppress noise with -q
-        $PYTHON_CMD -m pip install --user -r "$SOURCE_DIR/requirements.txt" -q 2>/dev/null && {
+        $PYTHON_CMD -m pip install --user -r "$SOURCE_DIR/geo/requirements.txt" -q 2>/dev/null && {
             print_success "Python dependencies installed"
         } || {
             print_warning "Some Python dependencies failed to install."
             echo "  Run manually: $PYTHON_CMD -m pip install --user -r requirements.txt"
-            cp "$SOURCE_DIR/requirements.txt" "$INSTALL_DIR/"
+            cp "$SOURCE_DIR/geo/requirements.txt" "$INSTALL_DIR/"
         }
     fi
 
