@@ -1,0 +1,49 @@
+name: Sync upstream
+
+# Merges zubair-trabzada/geo-seo-claude main into this fork's main every week.
+# On a merge conflict the job fails and nothing is pushed: resolve it by hand.
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # Mondays, 12:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set bot identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch upstream
+        run: |
+          git remote add upstream https://github.com/zubair-trabzada/geo-seo-claude.git
+          git fetch upstream main
+
+      - name: Merge upstream/main
+        run: |
+          set -e
+          if ! git merge --no-edit upstream/main; then
+            echo "::error::Merge conflict with upstream/main. Resolve it locally and push; nothing was pushed."
+            git diff --name-only --diff-filter=U
+            git merge --abort
+            exit 1
+          fi
+
+      - name: Push
+        run: git push origin HEAD:main
