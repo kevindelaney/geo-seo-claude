@@ -213,8 +213,8 @@ main() {
     # Required by the geo-report-pdf skill, which reads
     # ~/.claude/skills/geo/templates/{geo-report-template.html,geo-report-style.css}
     print_info "Installing report templates..."
-    if [ -d "$SOURCE_DIR/templates" ]; then
-        cp -r "$SOURCE_DIR/templates/"* "$INSTALL_DIR/templates/"
+    if [ -d "$SOURCE_DIR/geo/templates" ]; then
+        cp -r "$SOURCE_DIR/geo/templates/"* "$INSTALL_DIR/templates/"
         print_success "Report templates installed → ${INSTALL_DIR}/templates/"
     else
         print_warning "templates/ not found in source — /geo report-pdf will not work."
